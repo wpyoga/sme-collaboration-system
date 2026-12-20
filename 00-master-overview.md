@@ -367,7 +367,7 @@ The system should accommodate:
 
 The initial implementation should use linear conversations with optional message replies. Complex conversation branching is deferred.
 
-Whether users can edit or delete messages, and how those operations interact with evidence preservation, requires a separate policy decision.
+Message editing is post-MVP. Deletion and redaction require a separate retention policy.
 
 ### 10\. Discussion migration — post-MVP
 
@@ -427,43 +427,11 @@ Desktop users should have convenient access to the project tree, article, discus
 
 - The installed PWA should use standalone display mode, hiding the conventional browser address bar while preserving operating system navigation.
 
-### 12\. MVP scope and development boundaries
+## 12. Release scope
 
-The MVP should validate the capture, curation, organization and retrieval workflow before investing in advanced automation.
+The MVP requires text, photos, video, voice notes including general audio, and editing and revision history for the top article. A text-only build is an intermediate step. Validate the workflow on field devices before replacing existing reporting channels.
 
-| Feature                              | Scope                |
-| ------------------------------------ | -------------------- |
-| Authentication and basic permissions | MVP                  |
-| Work-item creation                   | MVP                  |
-| Nested work-item hierarchy           | MVP                  |
-| Text messaging                       | MVP                  |
-| Real-time message synchronization    | MVP                  |
-| Living articles                      | MVP                  |
-| Article revision history             | MVP                  |
-| Manual knowledge curation            | MVP                  |
-| Source-linked message promotion      | MVP                  |
-| Basic tags and cross-links           | MVP                  |
-| Basic search                         | MVP                  |
-| Basic status and blocker tracking    | MVP candidate        |
-| Basic notifications                  | MVP candidate        |
-| Installable PWA                      | MVP                  |
-| Self-hosted deployment and backups   | MVP                  |
-| Photographs and video                | Subsequent increment |
-| Voice messages                       | Post-MVP             |
-| Meeting transcription                | Post-MVP             |
-| Speaker identification               | Post-MVP             |
-| Discussion migration                 | Post-MVP             |
-| AI-assisted curation                 | Post-MVP             |
-| Semantic search                      | Post-MVP             |
-| Expert identification                | Post-MVP             |
-| AI notification rate limiting        | Post-MVP             |
-| Advanced scheduling and dependencies | Post-MVP             |
-| Multiple-parent hierarchy            | Open / deferred      |
-| Native application wrappers          | Post-MVP             |
-
-Scope clarification: Earlier discussions included photographs and videos as core requirements, but the subsequent MVP discussion narrowed the initial implementation to text only. I have therefore treated multimedia as a subsequent increment, while retaining attachment support as an architectural consideration.
-
-A text-only MVP can validate the conceptual workflow. However, it will not yet be a complete replacement for the technicians' existing WhatsApp workflow, where photographs and voice messages are important.
+Message and media editing, transcription of video and audio, photo analysis, discussion migration and AI assistance are post-MVP. See [Document 01](01-product-requirements.md) for requirements and [Document 18](18-implementation-roadmap.md) for gates.
 
 ### 13\. Proposed implementation sequence
 
@@ -493,7 +461,7 @@ PWA installation, mobile usability, backup and restoration testing, and real-wor
 
 7. Subsequent development
 
-Multimedia, discussion migration, richer organization and eventual AI integration.
+Media editing, discussion migration, richer organization and eventual AI integration.
 
 This is a proposed dependency-oriented implementation sequence, not a committed development schedule.
 
@@ -505,33 +473,33 @@ A different employee should then be able to discover that work item and understa
 
 ### Preliminary acceptance checklist
 
-- [] For use during implementation and testing.
+- [ ] Capture, send and retrieve photos, videos and audio on supported phones.
 
-- [] Create and navigate nested work items.
+- [ ] Create and navigate nested work items.
 
-- [] Send and receive messages between two users.
+- [ ] Send and receive messages between two users.
 
-- [] Retrieve older messages without loading the entire conversation.
+- [ ] Retrieve older messages without loading the entire conversation.
 
-- [] Open a specific message using a permanent link.
+- [ ] Open a specific message using a permanent link.
 
-- [] Mark a message for curation.
+- [ ] Mark a message for curation.
 
-- [] Promote a finding into an article with a source reference.
+- [ ] Promote a finding into an article with a source reference.
 
-- [] Edit an article and inspect its revision history.
+- [ ] Edit an article and inspect its revision history.
 
-- [] Restore a previous article revision.
+- [ ] Restore a previous article revision.
 
-- [] Prevent silent overwriting of concurrent article edits.
+- [ ] Prevent silent overwriting of concurrent article edits.
 
-- [] Find existing technical knowledge using search.
+- [ ] Find existing technical knowledge using search.
 
-- [] Enforce access restrictions on messages and articles.
+- [ ] Enforce access restrictions on messages and articles.
 
-- [] Install and launch the application in PWA standalone mode.
+- [ ] Install and launch the application in PWA standalone mode.
 
-- [] Back up and restore persistent application data.
+- [ ] Back up and restore persistent application data.
 
 ### 15\. Detailed handover document index
 

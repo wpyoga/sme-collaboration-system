@@ -10,11 +10,11 @@ The application replaces fragmented operational conversations with durable discu
 
 Use three independent gates:
 
-- **Core:** authentication, hierarchy, messaging, articles, revisions, source links, lexical search, usable mobile interface, reconciliation and recoverable deployment. No external AI service is necessary.
-- **Pilot:** actual technician workflows on supported phones, including photographs and voice if required by the owner; supervisor curation and interrupted-work recovery; operational support and restore drills. Structured execution tracking and durable notifications are conditional.
+- **Core:** authentication, hierarchy, text and media messaging, articles, revisions, source links, lexical search, usable mobile interface, reconciliation and recoverable deployment. No external AI service is necessary.
+- **Pilot:** actual technician workflows on supported phones, including photos, video and audio; supervisor curation and interrupted-work recovery; operational support and restore drills. Structured execution tracking and durable notifications are conditional.
 - **Extensions:** each enabled feature (migration, advanced media, push, AI, granular ACL) adds its own release gate. A disabled feature must not expose an active endpoint or silently create jobs.
 
-The distinction between text-only engineering MVP and operational pilot is important. Passing the former does not prove that technicians will adopt the application instead of WhatsApp. No tests described here have been executed. Numerical targets and tools beyond those selected in earlier documents are proposed.
+The distinction between MVP and operational pilot is important. Passing the former does not prove that technicians will adopt the application instead of WhatsApp. No tests described here have been executed. Numerical targets and tools beyond those selected in earlier documents are proposed.
 
 ## 2. Quality model and severity
 
@@ -100,7 +100,7 @@ The following maps Document 01 acceptance IDs to proposed suites. Subsystem-leve
 | AC-009 unauthorized access | QA-P01–P10 | Core |
 | AC-010 restore | QA-O01–O06 | Core |
 | AC-011 resume investigation | QA-E01–E04 | Pilot; structured conditional |
-| AC-012 media | QA-F01–F08 | Pilot if enabled |
+| AC-012 media | QA-F01–F12 | Required for MVP |
 | AC-013 migration | QA-G01–G08 | Extension |
 
 Maintain machine-readable mappings from requirements to tests and test results. Example record:
@@ -274,6 +274,7 @@ Structured execution tests are conditional on Document 10 module inclusion. Push
 | QA-F09 | Concurrent cleanup and message publication | Referenced object not deleted |
 | QA-F10 | Disk full during upload or derivative generation | Clear failure; no ready metadata for missing object |
 | QA-F11 | Delete current article reference | Historical references remain intact |
+| QA-F12 | Send a photo, video, voice report and non-speech recording on target phones, with and without captions | Authorized recipient can view or play each original without transcription or analysis |
 
 Generate fixtures with known hashes, dimensions and durations. Include zero-byte, truncated, malformed, large but valid, EXIF-bearing and Unicode filenames. Avoid actual malicious binaries; use safe scanner test artifacts in isolated environments if malware scanning is enabled. Exercise HTTP Range and content disposition. Confirm no path traversal through filename or storage key. Test processor resource limits with bounded synthetic fixtures, not uncontrolled decompression bombs. Media validation and thumbnail generation are separate from publication; failures must not mutate committed originals.
 
@@ -377,7 +378,7 @@ Release checklist: build digest recorded; supported schema upgrade tested; featu
 2. Deliver vertical slice login → item → message → article with integration and browser smoke tests.
 3. Add revision conflicts, source links, search and authorization matrix.
 4. Add mobile reconciliation, unread state and recovery drills.
-5. Add pilot media and field usability acceptance as approved.
+5. Gate MVP on media tests and validate usability in the pilot.
 6. Add conditional execution, migration, push and AI suites alongside their features, never as a prerequisite for unrelated core release.
 
 | ADR | Proposed decision | Rationale |
@@ -393,7 +394,7 @@ Release checklist: build digest recorded; supported schema upgrade tested; featu
 | QA-ADR-09 | Fake AI provider in CI | Determinism and confidentiality |
 | QA-ADR-10 | No S0/S1 waivers | Protect integrity and confidentiality |
 
-Owner decisions: pilot device matrix, media scope, performance targets, actual workload, recovery objectives, acceptance participants, external security review and release signoff authority. Engineering decisions proposed here include test directory layout, test runner scripts, severity classification, coverage threshold and load profile. None are evidence of implemented functionality.
+Owner decisions: pilot device matrix, media limits, performance targets, actual workload, recovery objectives, acceptance participants, external security review and release signoff authority. Engineering decisions proposed here include test directory layout, test runner scripts, severity classification, coverage threshold and load profile. None are evidence of implemented functionality.
 
 ## 21. References and handover limitations
 

@@ -12,7 +12,7 @@ This document translates the product and domain model into a deployable software
 
 Decision labels retain their meanings from Documents 01 and 02: **Confirmed** is established product direction; **Draft** is a recommendation awaiting approval; **Open** requires a decision; **Deferred** is outside MVP-core. `TA-nnn` identifies architecture requirements and `ADR-03-nn` identifies proposed decisions for eventual incorporation into Document 19.
 
-The product is the daily communication environment for industrial technicians and staff, not an overlay on WhatsApp. Every work item combines a living article and an informal discussion. Capture must be inexpensive for users; curation happens later. Preserve identity, evidence and revision history. The application must operate without an AI provider or proprietary cloud service. Discussion migration is deferred but must remain possible without breaking links. The distinction between MVP-core (text workflow), pilot (real field use) and post-MVP is still a proposal. Do not assume text-only is sufficient for production adoption.
+The product is the daily communication environment for industrial technicians and staff, not an overlay on WhatsApp. Every work item combines a living article and an informal discussion. Capture must be inexpensive for users; curation happens later. Preserve identity, evidence and revision history. The application must operate without an AI provider or proprietary cloud service. Discussion migration is deferred but must remain possible without breaking links. See Document 01 for MVP media requirements.
 
 ## 2. Architecture drivers
 
@@ -307,11 +307,11 @@ Set CSP, HSTS where appropriate, frame restrictions, MIME sniffing protection an
 
 ## 12. File storage and multimedia boundary
 
-File bytes belong in a storage adapter, not the article body or a large base64 JSON field. PostgreSQL stores attachment identity, ownership, size, MIME type, checksum, storage key and lifecycle state. A local persistent filesystem is the simplest initial self-hosted implementation. Use random server-generated keys, never user filenames as paths. An S3-compatible adapter can be added for remote storage or multi-host deployment. Do not require a separate object-store service for a text-only core.
+File bytes belong in a storage adapter, not the article body or a large base64 JSON field. PostgreSQL stores attachment identity, ownership, size, MIME type, checksum, storage key and lifecycle state. A local persistent filesystem is the simplest initial self-hosted implementation. Use random server-generated keys, never user filenames as paths. An S3-compatible adapter can be added for remote storage or multi-host deployment. Do not require a separate object-store service for the MVP.
 
 Uploads have a pending state, bounded streaming, validation and a finalize step. Database and filesystem operations are not one ACID transaction; use staged objects, committed metadata and cleanup/reconciliation for abandoned files. A message may reference only finalized authorized attachments. Download through an authorized endpoint or short-lived scoped URL; never expose the storage directory publicly. Treat SVG, HTML and executable files as untrusted downloads; use safe content disposition and isolated preview handling. Media transcoding and thumbnail generation should run outside the request event loop.
 
-Pilot media scope must be confirmed. Photos and voice notes are important for actual field adoption. Browser camera/file picker and MediaRecorder support should be tested on target phones; codecs and microphone permissions vary. Do not promise recording while the PWA is backgrounded. Document 12 defines detailed limits, retention and processing.
+MVP media includes video. Photos and voice notes are important for actual field adoption. Browser camera/file picker and MediaRecorder support should be tested on target phones; codecs and microphone permissions vary. Do not promise recording while the PWA is backgrounded. Document 12 defines detailed limits, retention and processing.
 
 ## 13. Search and knowledge discovery
 
@@ -365,7 +365,7 @@ Proposed test targets, subject to approval: 30 concurrent active sessions, burst
 
 Use CI to install from the lockfile, lint, type-check, build, run unit tests, start real PostgreSQL for integration tests, apply migrations from empty and prior schemas, and run browser end-to-end tests. Include concurrency tests for two article saves against the same base, repeated message submission, simultaneous message writes, hierarchy cycle attempts and permission changes during socket subscriptions. Test that inaccessible resources never appear in search snippets or attachment responses. Simulate lost HTTP responses, missed events, duplicate events and reconnects. Test service worker upgrade and logout on shared devices.
 
-Use small vertical slices rather than generating every table and screen upfront. First establish login, work-item creation, discussion and article save through the actual deployed stack. Then add source links, search and revision history. Add media before a field pilot if required. Each slice must include migrations, authorization, tests and operational documentation. Do not mark a subsystem complete merely because its UI renders.
+Use small vertical slices rather than generating every table and screen upfront. First establish login, work-item creation, discussion and article save through the actual deployed stack. Then add source links, search and revision history. Include media before MVP acceptance. Each slice must include migrations, authorization, tests and operational documentation. Do not mark a subsystem complete merely because its UI renders.
 
 ## 18. Licensing and dependency governance
 

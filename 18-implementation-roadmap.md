@@ -24,17 +24,17 @@ Decision vocabulary: **Confirmed** denotes established product direction; **Draf
 | Basic responsive PWA | Required | Physical devices | Optional offline extensions |
 | Unread/follow/mute | Candidate | Decide before rollout | Push/inbox extensions |
 | Open actions and blockers | Article baseline | Structured module conditional | Timeline/dependencies |
-| Photos and documents | Architecture-ready | Strong candidate | Advanced processing |
-| Voice and video | Architecture-ready | Owner decides | If excluded from pilot |
+| Photos, voice notes and video | Required | Field validation | Editing, transcription and photo analysis |
+| Other documents | Conditional | Review | Advanced processing |
 | Deployment and tested recovery | Required | Operational drills | HA if justified |
 | Discussion migration | Stable identity prerequisites | Not required | Explicitly requested later |
 | AI and proactive secretary | None | None required | Incremental opt-in |
 
-A text-only release is a technical milestone, not proof that WhatsApp can be replaced. Do not force technicians into duplicate reporting simply to declare the pilot successful. Agree a cutover and fallback policy with supervisors.
+A text-only build is an intermediate step, not proof that WhatsApp can be replaced. Do not force technicians into duplicate reporting simply to declare the pilot successful. Agree a cutover and fallback policy with supervisors.
 
 Before milestone M1, resolve whether every member may read every customer project. Workspace-wide visibility is simpler but unacceptable if customer confidentiality requires isolation. If scoped ACLs are required, implement and test them before any real customer data enters the system. Do not postpone an access-control requirement as a cosmetic enhancement.
 
-Before pilot: confirm devices, minimum media, weak-network expectations, unread behavior, deployment access method, retention, recovery objectives, support ownership and training. Before optional modules: approve their scope and feature-specific decisions in the relevant handover.
+Before pilot: confirm devices, media limits, weak-network expectations, unread behavior, deployment access method, retention, recovery objectives, support ownership and training. Before optional modules: approve their scope and feature-specific decisions in the relevant handover.
 
 ## 3. Dependency graph and critical path
 
@@ -46,8 +46,8 @@ M0 decisions + repository + CI + real PostgreSQL
       -> M4 article revision + conflict handling
         M3 + M4 -> M5 manual curation + evidence
         M2 + M3 + M4 + M5 -> M6 search + navigation
-        M1..M6 -> M7 mobile/PWA + core release/recovery
-          -> M8 pilot media + unread as approved
+        M1..M6 -> M7 media + mobile/PWA + core release/recovery
+          -> M8 field validation + unread as approved
           -> M9 field pilot + stabilization
             -> E1 structured execution (conditional)
             -> E2 migration
@@ -170,15 +170,19 @@ Consolidate responsive navigation, standalone PWA manifest, safe static asset ca
 
 Deploy a staging instance using Document 16. Configure private PostgreSQL, TLS, secrets, health/readiness, logs, disk monitoring, backup and isolated restore. Use a recovery-generation mechanism so clients discard state from a pre-restore server. After restore, review restored account permissions and revoke sessions before reopening access. Test upgrade from the previous supported schema, not only fresh install.
 
-Run AC-001–010 and applicable AC-011 using article-based blocker information. Validate AC-008 on at least the approved target phone/browser. No open S0/S1 defects. The release owner records all S2 waivers and scope limitations. Text-only MVP-core may be used by staff for controlled synthetic or approved limited workflows, but it is not automatically a production field rollout.
+Run AC-001–010 and applicable AC-011 using article-based blocker information. Validate AC-008 on at least the approved target phone/browser. No open S0/S1 defects. The release owner records all S2 waivers and scope limitations. AC-012 must pass before MVP release.
+
+### 11.1 Required MVP media
+
+The MVP requires text, photos, video, voice notes including general audio, and editing and revision history for the top article. Preserve original files; derived thumbnails and compressed previews are separate. Implement upload intents, private storage, streaming validation, limits, SHA-256, authorization and cleanup as specified in Document 12. Upload before message commit; do not hold database locks while receiving file bytes. Test media-only messages, abandoned uploads, interrupted transfer, duplicate retry, unauthorized download and restore consistency.
+
+Voice recording requires permission handling, supported MIME negotiation, duration/size limits and playback on physical devices. Video may consume disproportionate storage and bandwidth; agree limits before rollout. Resumable transfer and persistent offline upload are not assumed. If the pilot cannot tolerate restarting a large transfer, prioritize resumability rather than masking failure with a spinner.
 
 ## 12. Operational pilot increments (M8)
 
 ### 12.1 Media
 
-Prioritize photos and technical documents, then voice notes if field validation confirms their necessity. Preserve original files; derived thumbnails and compressed previews are separate. Implement upload intents, private storage, streaming validation, limits, SHA-256, authorization and cleanup as specified in Document 12. Upload before message commit; do not hold database locks while receiving file bytes. Test media-only messages, abandoned uploads, interrupted transfer, duplicate retry, unauthorized download and restore consistency.
-
-Voice recording requires permission handling, supported MIME negotiation, duration/size limits and playback on physical devices. Video may consume disproportionate storage and bandwidth; approve it separately. Resumable transfer and persistent offline upload are not assumed. If the pilot cannot tolerate restarting a large transfer, prioritize resumability rather than masking failure with a spinner.
+Repeat AC-012 in representative field conditions. Confirm storage and bandwidth assumptions.
 
 ### 12.2 Read state and attention
 
@@ -241,7 +245,7 @@ Use Document 17 as the consolidated QA strategy; retain all earlier subsystem te
 | M4 | AC-004–005 | revision and stale save tests |
 | M5 | AC-006 | evidence and publication tests |
 | M6 | AC-007 | search and confidentiality tests |
-| M7 | AC-008–010; AC-011 baseline | device, restore, security and recovery evidence |
+| M7 | AC-008–010; AC-011 baseline; AC-012 | device, restore, security and recovery evidence |
 | M8–M9 | AC-012; approved candidates | physical-device and field acceptance |
 | E2 | AC-013 | migration, reversal and synchronization tests |
 
@@ -291,7 +295,7 @@ Prioritize by operational impact and risk: security/integrity defects first, the
 | Conflicting article edits | Base revision and preserved draft | M4 |
 | Curation becomes extra clerical work | Manual lightweight workflow; measure effort | M5/M9 |
 | Search misses technical codes | Mixed-language fixtures; optional literal mode | M6 |
-| Media consumes disk | Original/derivative sizing, quotas, alerts | M8 |
+| Media consumes disk | Original/derivative sizing, quotas, alerts | M7 |
 | Backups cannot restore | Coordinated recovery set and actual drill | M7 |
 | Optional features delay core | Feature gates and separate acceptance | All |
 | AI produces unsupported findings | Proposal-only, evidence and review | E4 |

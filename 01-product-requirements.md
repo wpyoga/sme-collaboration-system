@@ -17,7 +17,7 @@ Decision labels:
 - **Deferred:** Explicitly outside the initial MVP or proposed for a later increment.
 - **Open:** Requires a product decision before dependent implementation is finalized.
 
-The terms **MVP-core**, **pilot**, and **post-MVP** distinguish a functional vertical slice, a deployment suitable for real technicians, and later enhancements. This distinction is proposed here because the previous overview treated multimedia as subsequent work, whereas field photographs and voice notes are central to the existing workflow. The owner has not explicitly approved a text-only production rollout.
+MVP-core means the MVP release throughout these specifications. The MVP requires text, photos, video, voice notes including general audio, and editing and revision history for the top article. The operational pilot validates adoption. Post-MVP enhancements are outside the release gate.
 
 ## 2. Background and problem statement
 
@@ -141,10 +141,12 @@ A work item must be useful before its article is populated. Users should not nee
 | MSG-006 | Synchronize committed messages between active clients. | MVP-core / draft |
 | MSG-007 | Distinguish pending, failed and committed sends; support safe retry. | MVP-core / draft |
 | MSG-008 | Preserve message evidence when articles are revised. | MVP-core / confirmed |
-| MSG-009 | Support photographs and documents as discussion evidence. | Pilot / scope to confirm |
-| MSG-010 | Support video and voice notes with convenient mobile capture and playback. | Pilot or later / scope to confirm |
-| MSG-011 | Allow editing/deletion only under an explicit evidence retention policy. | Open |
+| MSG-009 | Attach photographs without mandatory metadata. General documents remain conditional. | MVP photos / confirmed |
+| MSG-010 | Capture, send and play videos and voice notes, including machine sounds. | MVP / confirmed |
+| MSG-011 | Preserve original messages. Editing requires an evidence retention policy. | Editing post-MVP / deletion policy open |
 | MSG-012 | Support migration of selected messages to another discussion. | Post-MVP / confirmed |
+| MSG-013 | Edit photos, videos and voice notes while retaining original evidence. See MED-016. | Post-MVP |
+| MSG-014 | Transcribe video and voice notes and analyze photos. | Post-MVP |
 
 The discussion should initially be linear with optional replies. Nested threaded conversations and ChatGPT-style branching are not necessary for the core. The user must not be required to select a category, status or severity before sending.
 
@@ -221,7 +223,7 @@ Basic unread state and notifications are MVP candidates, not yet a finalized spe
 
 A technician opens the relevant work item on a phone, checks its title and parent context, writes a short observation and sends it. The message appears in the discussion with the author's identity and timestamp. The technician does not need to edit the article or assign a status. During a connection failure, the interface distinguishes an unsent message from a committed one and allows safe retry.
 
-Pilot extension: attach a photograph or record a voice note without manually transferring files through another messaging service.
+MVP workflow includes attaching a photo or video and recording a voice report or abnormal grinding sound directly in the discussion.
 
 ### WF-02 — Supervisor curation
 
@@ -301,13 +303,13 @@ Use documented schema migrations, reproducible deployment, clear module boundari
 | Articles, revisions, manual evidence links | Required | Refine | AI assistance |
 | Search and basic cross-links | Required | Refine | Semantic discovery |
 | Status, blockers, unread state | Candidate | Validate | Advanced tracking |
-| Photo/document attachments | Architecture-ready | Strong pilot candidate | — |
-| Voice notes and video | Architecture-ready | Scope to confirm | If not pilot |
+| Photos | Required | Field validation | Editing and analysis |
+| Voice notes and video | Required | Field validation | Editing and transcription |
 | Discussion migration | Stable-ID prerequisites | — | Required later |
 | AI curation, expert routing, rate limiting | Not required | — | Deferred |
 | Native wrappers, advanced scheduling | Not required | — | Deferred |
 
-A text-only vertical slice is suitable for validating architecture and the capture-to-curation loop. It is not sufficient evidence that the system can replace WhatsApp in daily field operations. Before a real rollout, confirm the minimum multimedia, notification and connectivity requirements with actual technicians.
+A text-only vertical slice is suitable for validating architecture and the capture-to-curation loop. It is not sufficient evidence that the system can replace WhatsApp in daily field operations. Before a real rollout, confirm media compatibility, notification and connectivity requirements with actual technicians.
 
 ## 11. Acceptance criteria and traceability
 
@@ -324,7 +326,7 @@ A text-only vertical slice is suitable for validating architecture and the captu
 | AC-009 | Security | Unauthorized direct links, API requests and live subscriptions cannot retrieve protected content. |
 | AC-010 | Reliability | Restore a backup into a clean environment and verify articles, revisions and message references. |
 | AC-011 | EX-001–003 | Resume a sample interrupted investigation using the current article and blocker information; aggregate view only if included. |
-| AC-012 | MSG-009–010 | Pilot users capture and retrieve required media on target phones, if included in pilot scope. |
+| AC-012 | MSG-009–010 | On target phones capture, send and retrieve a photo, video, spoken report and machine sound. Verify playback and access restrictions. |
 | AC-013 | MSG-012 | Later migration preserves message identity and evidence references while enforcing access rules. |
 
 These are product-level acceptance conditions, not complete test scripts. Document 17 should define fixtures, negative tests, concurrency cases and reproducible execution steps.
@@ -353,7 +355,7 @@ A pilot should include a technician and supervisor using a real project across m
 ## 14. Open product decisions
 
 1. Product name.
-2. Minimum pilot multimedia requirements: photographs, documents, video and voice notes.
+2. Supported media formats, limits and optional document attachments.
 3. Whether one work item can have multiple articles or discussions, and whether ad-hoc discussions can exist independently.
 4. Message editing, deletion, redaction and retention policy.
 5. Permission inheritance and access boundaries between customers, projects and personnel.

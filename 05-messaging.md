@@ -12,7 +12,7 @@ Messaging is the primary capture interface for technicians, not an auxiliary com
 
 A work item has a primary discussion independent of its primary article. The current draft creates both eagerly, using stable IDs. Parent and child work items have their own discussions; sending to a parent does not automatically duplicate messages in children. Users will sometimes choose the wrong discussion. Future migration must correct placement without changing identity or authorship.
 
-Status labels: **Confirmed** means established product direction; **Draft** means recommended implementation; **Open** means unresolved; **Deferred** means outside MVP-core. The text-only MVP-core and multimedia pilot distinction is proposed, not a final product commitment.
+Status labels: **Confirmed** means established product direction; **Draft** means recommended implementation; **Open** means unresolved; **Deferred** means outside MVP-core. See Document 01 for MVP media requirements.
 
 | Capability | Scope |
 |---|---|
@@ -20,7 +20,7 @@ Status labels: **Confirmed** means established product direction; **Draft** mean
 | Stable message links, replies, incremental history | Draft core |
 | Live synchronization and safe retry | Draft core |
 | Immutable committed text | Draft pending retention policy |
-| Photos, documents, voice, video | Pilot or later; confirm scope |
+| Photos, voice, video | Confirmed MVP. Documents conditional |
 | Full offline persistence, read receipts, typing, presence | Open or deferred |
 | Moving and extracting discussions | Confirmed post-MVP |
 | AI participation and automated curation | Deferred |
@@ -343,7 +343,7 @@ If editing is introduced, migrate current bodies to immutable revision 1 and ens
 
 ## 14. Future attachments and multimedia
 
-Document 12 owns upload, storage, validation, streaming and media UX. Current messages require nonempty body. Before media-only messages are enabled, change this constraint and enforce that a committed message contains nonempty text or at least one ready authorized attachment. Cross-table existence cannot be enforced with a simple PostgreSQL CHECK; use a controlled transactional write path and appropriate integrity tests or deferred constraint trigger if required. Stage uploads outside message transaction; atomically associate ready objects when message commits. No network or file streaming under sequence lock. Request digest includes ordered attachment IDs in a new canonical version. Retry reuses those IDs; cleanup must not remove referenced objects. Preserve message and attachment IDs through migration. Voice transcription is derived data, not a replacement for original audio. Photos and voice are important for actual technician adoption; pilot scope must be decided explicitly.
+Document 12 owns upload, storage, validation, streaming and media UX. Current messages require nonempty body. Before media-only messages are enabled, change this constraint and enforce that a committed message contains nonempty text or at least one ready authorized attachment. Cross-table existence cannot be enforced with a simple PostgreSQL CHECK; use a controlled transactional write path and appropriate integrity tests or deferred constraint trigger if required. Stage uploads outside message transaction; atomically associate ready objects when message commits. No network or file streaming under sequence lock. Request digest includes ordered attachment IDs in a new canonical version. Retry reuses those IDs; cleanup must not remove referenced objects. Preserve message and attachment IDs through migration. Voice transcription is derived data, not a replacement for original audio. Apply Document 12 before MVP release.
 
 ## 15. Future discussion migration
 
@@ -439,7 +439,7 @@ MT-27 is a schema/contract test or fixture, not a requirement to ship migration.
 | ADR-05-11 | Replay requires read access, not write access | Proposed clarification |
 | ADR-05-12 | No durable receipts, typing or presence initially | Proposed |
 
-Open questions: exact permission inheritance and revocation linearization; archive/write policy; retention and redaction; historical display-name snapshots; persistent offline drafts; pilot media scope; notification/read semantics; migration ordering and change feed; maximum message size after field trials; whether multiple discussions per work item are needed. Do not silently settle these in implementation. Update Documents 04, 11, 13, 14 and 19 when decisions are approved.
+Open questions: exact permission inheritance and revocation linearization; archive/write policy; retention and redaction; historical display-name snapshots; persistent offline drafts; MVP media formats and limits; notification/read semantics; migration ordering and change feed; maximum message size after field trials; whether multiple discussions per work item are needed. Do not silently settle these in implementation. Update Documents 04, 11, 13, 14 and 19 when decisions are approved.
 
 ## 21. Handover completion criteria
 

@@ -12,7 +12,7 @@ Do not mark a proposed decision accepted yourself. Obtain explicit approval or b
 - Preserve the distinction between living article and original discussion evidence, and between execution status and archive state.
 - Maintain stable identifiers, original authorship and timestamps, immutable authored message content and historical article revisions. Future migration may alter placement, not authored evidence.
 - Keep core functionality independent of AI and proprietary hosted services. Confirm license and dependency compatibility before public release.
-- Treat text-only MVP-core as a technical milestone, not operational replacement readiness. Pilot media and unread scope require approval.
+- The MVP requires text, photos, video, voice notes including general audio, and editing and revision history for the top article. See Document 01 for deferred editing and analysis. Unread scope requires approval.
 - Do not implement deferred or conditional modules merely because their schemas appear in the specifications.
 
 ## Before each task

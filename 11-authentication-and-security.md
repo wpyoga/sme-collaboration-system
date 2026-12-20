@@ -180,7 +180,7 @@ Do not accept a capability or role supplied by the client as proof. Resource own
 
 ## 9. Conditional scoped ACL architecture
 
-This is a design proposal, not a requirement to implement ACLs in text-only core. If owner requires project confidentiality, implement and test before pilot. Prefer inherited allow-only access over arbitrary allow/deny precedence. A restricted node starts a new audience boundary; descendants inherit it unless explicitly narrowed. A child cannot broaden access beyond its parent in the initial scoped model. This avoids leaking ancestor names through breadcrumbs and makes effective audience evaluation tractable. Root default is workspace membership only if approved; otherwise explicit root grants. Admin management rights do not imply read rights.
+This is a design proposal, not a requirement to implement ACLs in the MVP. If owner requires project confidentiality, implement and test before pilot. Prefer inherited allow-only access over arbitrary allow/deny precedence. A restricted node starts a new audience boundary; descendants inherit it unless explicitly narrowed. A child cannot broaden access beyond its parent in the initial scoped model. This avoids leaking ancestor names through breadcrumbs and makes effective audience evaluation tractable. Root default is workspace membership only if approved; otherwise explicit root grants. Admin management rights do not imply read rights.
 
 Suggested tables (conditional migration):
 

@@ -12,7 +12,7 @@ This document translates the universal work-item model into a PostgreSQL physica
 
 The application is a daily communication environment for industrial technicians and supervisors. A work item contains a living article and a discussion. Knowledge is curated retrospectively, while original observations remain independently referenceable. The database must preserve that distinction even when information is reorganized.
 
-Decision labels: **Confirmed** denotes established product direction; **Draft** denotes a recommended implementation; **Open** requires a product or architecture decision; **Deferred** is outside MVP-core. The text-only MVP-core versus multimedia pilot distinction remains a proposal. `DB-nnn` identifies database requirements; `ADR-04-nn` identifies draft architecture decisions.
+Decision labels: **Confirmed** denotes established product direction; **Draft** denotes a recommended implementation; **Open** requires a product or architecture decision; **Deferred** is outside MVP-core. See Document 01 for MVP media requirements. `DB-nnn` identifies database requirements; `ADR-04-nn` identifies draft architecture decisions.
 
 ## 2. Design decisions and invariants
 
@@ -238,7 +238,7 @@ CREATE TABLE conversation_participants (
 CREATE INDEX participants_user ON conversation_participants(workspace_id,user_id);
 ```
 
-Participation is not an ACL. A user can have access without subscribing. Text-only committed messages are immutable in MVP-core; corrections are new messages. No message_revisions table until editing policy is approved. When editing is introduced, migrate original bodies to immutable revision 1 and preserve legacy citations as references to that original version, not latest content. Future media-only messages require changing the nonempty-body constraint and validating at least one committed attachment or nonempty text.
+Participation is not an ACL. A user can have access without subscribing. Committed messages are immutable in MVP-core; corrections are new messages. No message_revisions table until editing policy is approved. When editing is introduced, migrate original bodies to immutable revision 1 and preserve legacy citations as references to that original version, not latest content. Future media-only messages require changing the nonempty-body constraint and validating at least one committed attachment or nonempty text.
 
 ### 7.1 Send transaction and idempotency
 
@@ -427,7 +427,7 @@ Recommended migration order: 0001 schema/identity; 0002 work items; 0003 article
 
 Use separate production, development and test databases. CI should run real PostgreSQL, not SQLite substitutes for locking/constraint tests. Pin supported server version and extensions. Configure connection pool limits below server capacity, reserve operator connections and bound idle-in-transaction time. Monitor disk space, WAL growth, backup age, connection saturation, slow queries and vacuum health. Do not disable fsync or synchronous_commit to make chat benchmarks look faster.
 
-Backup proposal: regular encrypted logical dumps (`pg_dump -Fc`) plus role/configuration inventory and file-storage backup to separate failure domain. Logical dumps are transaction-consistent for database contents, not automatically consistent with external files. For pilot media, quiesce writes or use a coordinated immutable-object manifest and verify every referenced object is included. If recovery-point objectives require it, add physical base backups and WAL archiving. Define RPO/RTO with owner in Document 16; do not invent guarantees. Restore into isolated instance, verify schema version, row counts, source references, article pointers, hierarchy acyclicity, message counters and sample attachments, then exercise login/search/message/article workflows. A backup is not validated until restore succeeds. Never copy a running PostgreSQL data directory as an ordinary file backup.
+Backup proposal: regular encrypted logical dumps (`pg_dump -Fc`) plus role/configuration inventory and file-storage backup to separate failure domain. Logical dumps are transaction-consistent for database contents, not automatically consistent with external files. For MVP media, quiesce writes or use a coordinated immutable-object manifest and verify every referenced object is included. If recovery-point objectives require it, add physical base backups and WAL archiving. Define RPO/RTO with owner in Document 16; do not invent guarantees. Restore into isolated instance, verify schema version, row counts, source references, article pointers, hierarchy acyclicity, message counters and sample attachments, then exercise login/search/message/article workflows. A backup is not validated until restore succeeds. Never copy a running PostgreSQL data directory as an ordinary file backup.
 
 ## 14. Capacity planning and performance
 
@@ -495,14 +495,14 @@ All should return zero rows. Add chain adjacency checks (parent revision number 
 | ADR-04-09 Workspace-wide access | Open, approval required | Confidentiality requirements |
 | ADR-04-10 PostgreSQL FTS simple config | Draft | Search quality tests |
 | ADR-04-11 No durable outbox initially | Draft | Reliable asynchronous delivery requirement |
-| ADR-04-12 External file bytes | Draft | Media pilot approval |
+| ADR-04-12 External file bytes | Draft | MVP storage review |
 | ADR-04-13 No pgvector in core | Deferred | Concrete AI retrieval use case |
 
 Traceability: DM-003/014 → stable IDs and placement separation; DM-004 → adjacency list and cycle protocol; DM-010/011 → revision constraints and save/restore transactions; DM-012/013 → immutable evidence and typed sources; TA-001/002 → PostgreSQL authority and commit semantics. Document 05 owns detailed messaging contract; 06 article editor and revision semantics; 07 curation; 09 search; 10 execution; 11 security; 12 attachments; 13 migration; 14 synchronization; 15 AI; 16 operations; 17 test automation; 19 final ADRs.
 
 ## 17. Implementation checklist and limitations
 
-Before coding: confirm workspace access policy, message editing/retention, article/conversation cardinality, pilot media scope, and runtime stack. Select supported PostgreSQL release and migration runner. Convert reference DDL into versioned migration files, add explicit grants, run against real PostgreSQL and review all constraint and lock behavior. Implement transaction services before HTTP handlers; use shared authorization and validation. Seed a realistic customer/machine/project tree. Complete concurrency, recovery and permission tests before pilot.
+Before coding: confirm workspace access policy, message editing/retention, article/conversation cardinality, MVP media formats and limits, and runtime stack. Select supported PostgreSQL release and migration runner. Convert reference DDL into versioned migration files, add explicit grants, run against real PostgreSQL and review all constraint and lock behavior. Implement transaction services before HTTP handlers; use shared authorization and validation. Seed a realistic customer/machine/project tree. Complete concurrency, recovery and permission tests before pilot.
 
 This document makes several unapproved defaults explicit: one eagerly created article and discussion, immutable text, workspace-wide baseline access only if approved, shared markers, flat tags, no separate article title, application-generated UUIDs and coarse workspace locks. The reference SQL is not executed or benchmarked. It intentionally omits finalized grants, scoped ACL tables, media DDL, retention/redaction procedures, AI actor tables and durable outbox because their product policies remain unresolved or deferred. It is not a production-ready schema migration. No claim is made that a database constraint alone enforces all domain invariants. Review and test the complete service protocol before implementation.
 

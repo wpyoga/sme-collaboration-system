@@ -12,7 +12,7 @@ This document defines the conceptual entities, their relationships, identity, ow
 
 The product combines a low-friction daily discussion environment with a curated, persistent organizational knowledge base. Information should belong to the subject of work rather than to whichever employee happened to report it. The model must support both a short-lived investigation and a permanent technical reference without forcing either into a formal ticket workflow.
 
-Decision labels follow Document 01: **Confirmed** means established product direction; **Draft** means a proposed design requiring review; **Open** means a decision is outstanding; **Deferred** means not part of MVP-core. MVP-core, pilot and post-MVP are proposed release boundaries, not a commitment to a text-only production rollout. In this document, `DM-nnn` identifies a domain requirement or invariant; `OD-nnn` identifies an open decision. Product requirement IDs retain their meaning from Document 01.
+Decision labels follow Document 01: **Confirmed** means established product direction; **Draft** means a proposed design requiring review; **Open** means a decision is outstanding; **Deferred** means not part of MVP-core. See Document 01 for MVP media requirements. In this document, `DM-nnn` identifies a domain requirement or invariant; `OD-nnn` identifies an open decision. Product requirement IDs retain their meaning from Document 01.
 
 ## 2. Conceptual separation of information
 
@@ -362,7 +362,7 @@ Account deactivation must preserve historical authorship. Display-name changes m
 
 ## 14. Attachments and media boundary
 
-Photos, videos, documents and voice notes are essential to the intended field workflow, although their release timing is not finalized. The proposed text-only MVP-core is an architecture validation stage, not a complete WhatsApp replacement.
+The MVP requires text, photos, video, voice notes including general audio, and editing and revision history for the top article. General document support remains open.
 
 An attachment has stable identity, storage locator, media type, size, uploader, creation time and optional integrity digest. File bytes are stored behind a storage abstraction; database records hold metadata and associations. A message may have zero or more attachments. Article revisions may reference attachments as evidence or embedded material. Replacing a file must not silently alter historical evidence: use a new immutable file identity or explicit version. Attachment access derives from an authorized association and explicit policy, not from a publicly guessable object URL.
 
@@ -442,7 +442,7 @@ Tests involving candidate or deferred functionality are design acceptance target
 | OD-011 | Message placement storage | Current membership field; separate content invariants | 04/05/13 |
 | OD-012 | Archival and descendant behavior | Preserve evidence; explicit subtree policy | 04/11 |
 | OD-013 | Source reference granularity | Revision-level associations and inline links | 06/07 |
-| OD-014 | Media pilot scope | Confirm photos/documents and voice requirements with owner | 12/18 |
+| OD-014 | MVP formats and optional documents | Confirm limits and file types | 12/18 |
 | OD-015 | AI actor and approval semantics | Defer; preserve human authorship and source boundaries | 15 |
 | OD-016 | Personal vs shared bookmarks | Distinct semantics if both needed | 07 |
 | OD-017 | Cross-scope evidence and migration | Restrict until explicit disclosure policy exists | 11/13 |

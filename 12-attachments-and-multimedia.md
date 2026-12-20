@@ -9,7 +9,7 @@
 
 The application is intended to replace informal daily messaging for industrial technicians. Photographs of machine components, short videos of abnormal operation, voice reports, wiring diagrams and manuals are essential evidence. The system must retain their association with the work item and discussion without making the technician perform document management. A text-only vertical slice validates the core architecture but is not necessarily a viable operational replacement for WhatsApp.
 
-The distinction between MVP-core, pilot and post-MVP is proposed, not approved. Do not implement every feature in this document before validating the text workflow. Photo and document upload are strong pilot candidates; voice and video scope must be decided with technicians. Transcription, OCR, media search, automatic compression policies, resumable uploads and object-storage deployment can be introduced independently.
+The MVP requires text, photos, video, voice notes including general audio, and editing and revision history for the top article. General file types remain conditional. See MSG-009–014.
 
 Decision labels: Confirmed = established product direction; Draft = recommended implementation; Open = owner decision; Deferred = outside MVP-core. Requirements use `MED-nnn`; decisions use `ADR-12-nn`.
 
@@ -17,20 +17,25 @@ Decision labels: Confirmed = established product direction; Draft = recommended 
 
 | ID | Requirement | Scope |
 |---|---|---|
-| MED-001 | Attach photos and files without mandatory metadata entry | Pilot candidate |
-| MED-002 | Preserve original uploaded bytes, authorship and stable identity | Pilot |
-| MED-003 | Support media-only messages and optional captions | Pilot |
-| MED-004 | Enforce authorization on original bytes, previews and metadata | Pilot |
-| MED-005 | Retry ambiguous uploads and sends without duplicate published messages | Pilot |
+| MED-001 | Attach photos and videos without mandatory metadata entry | MVP |
+| MED-002 | Preserve original uploaded bytes, authorship and stable identity | MVP |
+| MED-003 | Support media-only messages and optional captions | MVP |
+| MED-004 | Enforce authorization on original bytes, previews and metadata | MVP |
+| MED-005 | Retry ambiguous uploads and sends without duplicate published messages | MVP |
 | MED-006 | Preserve attachment links through discussion migration | Future compatibility |
 | MED-007 | Support exact attachment references from article revisions | Pilot candidate |
-| MED-008 | Bound upload sizes, storage consumption and processing resources | Pilot |
-| MED-009 | Restore referenced bytes and metadata together | Pilot |
-| MED-010 | Provide useful mobile previews without downloading every original | Pilot |
-| MED-011 | Record and play voice messages with minimal friction | Pilot candidate |
+| MED-008 | Bound upload sizes, storage consumption and processing resources | MVP |
+| MED-009 | Restore referenced bytes and metadata together | MVP |
+| MED-010 | Provide useful mobile previews without downloading every original | MVP |
+| MED-011 | Record and play speech and general audio with minimal friction | MVP |
 | MED-012 | Preserve originals when deriving transcripts or previews | Future compatibility |
-| MED-013 | Make failed transfers visible and retryable | Pilot |
-| MED-014 | Prevent unreferenced upload cleanup from deleting published evidence | Pilot |
+| MED-013 | Make failed transfers visible and retryable | MVP |
+| MED-014 | Prevent unreferenced upload cleanup from deleting published evidence | MVP |
+| MED-015 | Play videos on supported devices | MVP |
+| MED-016 | Edit photos, videos and audio notes. A technician could crop a photo and mark a leaking gearbox seal. | Post-MVP |
+| MED-017 | Analyze photos and transcribe audio and video | Post-MVP |
+
+For MED-016, the proposed design stores each edit separately with the original ID, editor and timestamp. Verify that edits preserve the original bytes and historical references, and that revoked users cannot access edited copies. Editing tools and processing location remain open.
 
 Non-goals: general-purpose cloud drive, collaborative CAD editor, video conferencing, streaming media platform, mandatory AI processing, public file sharing, automatic destruction of originals after compression. A file attachment is not automatically a standalone knowledge article or a verified engineering conclusion.
 
@@ -311,13 +316,13 @@ Tests require real PostgreSQL, temporary storage, fault injection around commit/
 
 ## 20. Implementation sequence and decisions
 
-1. Confirm pilot media scope, allowed types, retention and confidentiality policy.
+1. Confirm MVP media limits, allowed types, retention and confidentiality policy.
 2. Implement private storage adapter, metadata migrations, quotas, intent and upload lifecycle.
 3. Add authenticated delivery, validation, cleanup and restore tests.
 4. Integrate message publication and media-only invariant; add mobile picker and progress UI.
 5. Add photo derivatives and article attachment associations.
 6. Validate technician workflow on real devices and weak networks.
-7. Add voice/video according to pilot needs; resumable transfer if measured failures justify it.
+7. Include voice/video before MVP acceptance; resumable transfer if measured failures justify it.
 8. Add transcription, OCR and richer discovery only after core reliability.
 
 | ADR | Draft decision | Alternative / rationale |
@@ -337,7 +342,7 @@ Tests require real PostgreSQL, temporary storage, fault injection around commit/
 
 ## 21. Open decisions and handover notes
 
-Owner approval required: minimum pilot formats (especially voice/video), maximum sizes and duration, quota, original EXIF retention, malware scanning requirement, file reuse policy, historical deletion/redaction, persistent offline uploads, resumable protocol, external processing, and backup RPO/RTO. Confirm whether engineering files and PDFs need inline preview or download only. Verify workspace visibility policy from Document 11 before real customer data.
+Owner approval required: supported MVP formats (especially voice/video), maximum sizes and duration, quota, original EXIF retention, malware scanning requirement, file reuse policy, historical deletion/redaction, persistent offline uploads, resumable protocol, external processing, and backup RPO/RTO. Confirm whether engineering files and PDFs need inline preview or download only. Verify workspace visibility policy from Document 11 before real customer data.
 
 Schema refinements: attachments, message_attachments, revision_attachments, optional attachment_variants, intent idempotency fields, intended work-item FK, quota accounting and typed source extensions. Integrate into Document 04 rather than executing duplicate DDL. The reference DDL does not include every proposed receipt/quota/job field; final migrations must implement them and validate composite keys and lock order. Relevant sections of Documents 01, 04, 05 and 11 were inspected directly; other contracts follow preceding handover summaries. No exhaustive consistency audit, SQL execution, dependency audit, security test, codec test or benchmark has been performed. No previous document was modified.
 

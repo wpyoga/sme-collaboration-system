@@ -44,7 +44,7 @@ Maintain one canonical register in the repository. Local ADR identifiers remain 
 | DIR-05 | Nested projects/subprojects | Support navigation and contextual organization across long interruptions |
 | DIR-06 | Staff curate; technicians may contribute | Do not equate permission with obligation |
 | DIR-07 | Preserve technical evidence and links | Stable identity, historical context and traceability |
-| DIR-08 | Photos, voice, video and text matter in actual use | Confirm pilot minimum; text-only core is not a WhatsApp replacement |
+| DIR-08 | Text, photos, video and voice notes | Required for MVP, including non-speech recordings |
 | DIR-09 | PWA acceptable, standalone presentation | Retain normal OS navigation; validate actual devices |
 | DIR-10 | Open work and last blockers should be recoverable | Article-first baseline; structured execution scope open |
 | DIR-11 | Discussion migration is post-MVP | Design for stable identity now, implement relocation later |
@@ -56,9 +56,9 @@ The following records are proposed unless explicitly described otherwise. They g
 
 ### ADR-C01 — Product release boundaries
 
-**Status:** Proposed. **Sources:** Documents 01,18.
+**Status:** Owner confirmed the feature boundaries below on 2026-12-20. Milestones and implementation remain proposed.
 
-**Decision:** Separate text-only core from operational pilot and extensions.
+**Decision:** The MVP requires text, photos, video, voice notes including general audio, and editing and revision history for the top article. This supports field evidence from the first release. Message and media editing, voice and video transcription and photo analysis follow the MVP. See Document 00 §12, MSG-001, MSG-009–014, ART-001–005 and MED-016–017.
 
 **Alternatives and consequences:** A single all-features launch would delay learning; a text-only production replacement would misrepresent readiness.
 
@@ -242,7 +242,7 @@ The following records are proposed unless explicitly described otherwise. They g
 
 **Alternatives and consequences:** Database blobs simplify atomicity but can increase database size; object storage can be introduced behind adapter.
 
-**Acceptance / revisit:** M8 media scope, quotas, codec and orphan recovery tests.
+**Acceptance / revisit:** M7 media formats, quotas, codec and orphan recovery tests.
 
 ### ADR-C20 — Discussion relocation
 
@@ -338,7 +338,7 @@ These are proposed resolutions, not silently applied amendments. A contract refi
 | REC-06 | 05, 07, 08 | Multiple message permalink forms | Canonical long route and alias; stable ID lookup | M3 |
 | REC-07 | 04, 06 | Article command receipt extension | Integrate receipt schema or explicitly choose alternative retry contract | M4 |
 | REC-08 | 06, 07, 11 | Source references vs audience disclosure | Publication service validates complete source set and target audience | M5 |
-| REC-09 | 05, 12 | Text-only nonempty body vs media-only message | Conditional schema migration permits empty body only with committed media | M8 |
+| REC-09 | 05, 12 | Text-only nonempty body vs media-only message | Before MVP, a schema migration permits empty body only with committed media | M7 |
 | REC-10 | 04, 10 | Execution fields and optional structured tables | Adopt optional module only after scope decision; avoid parallel status representations | M8/E1 |
 | REC-11 | 05, 13, 14 | High-water cursor cannot detect removed rows | Placement epoch for relocation; recovery generation for restore | E2/M7 |
 | REC-12 | 04, 05, 14 | No durable outbox vs durable delivery | No outbox for lossy hints; add transactional outbox for durable jobs | E3 |
@@ -357,7 +357,7 @@ Ask only decisions needed for the next milestone. Do not force the owner to revi
 
 | Gate | Required decision | Recommended default / question | Consequence if unresolved |
 |---|---|---|---|
-| M0 | Name, stack, release scope | Approve prototype stack and text-only core | No public release; reversible prototype only if authorized |
+| M0 | Name, stack, release scope | Review prototype stack and remaining scope | No public release; reversible prototype only if authorized |
 | M1 | Customer confidentiality | Can every employee read every customer project? | No real customer data |
 | M1 | Account recovery, administrator, retention | Named operator, individual accounts, exceptional redaction procedure | No production accounts |
 | M2 | Hierarchy and archive | Single parent, one primary article/discussion, no silent subtree archive | No irreversible schema choice |
@@ -366,7 +366,7 @@ Ask only decisions needed for the next milestone. Do not force the owner to revi
 | M5 | Marker and cross-project curation | Shared markers, same-item promotion initially | No cross-scope publication |
 | M6 | Search behavior | Current article default, archive included, literal technical codes evaluated | No search release gate |
 | M7 | Hosting, recovery, devices, release authority | Confirm actual server and supported browser matrix; test restoration | No production deployment |
-| M8 | Media and offline scope | Photos and voice candidate; confirm video/documents, limits and privacy | No pilot release |
+| M7 | Media limits and supported formats | Validate all required types, privacy and recovery | No MVP release |
 | M8 | Unread and execution scope | Article-first; approve only needed structured features | No optional module activation |
 | E2 | Migration disclosure and reversal | Same audience, explicit selection and audited compensating move | No migration feature |
 | E3 | Push and notification policy | Generic previews, opt-in, mute independent of access | No push delivery |
@@ -434,7 +434,7 @@ The following inventory extracts the explicit decision rows from the existing ha
 | OD-011 | Message placement storage — Current membership field; separate content invariants — 04/05/13 |
 | OD-012 | Archival and descendant behavior — Preserve evidence; explicit subtree policy — 04/11 |
 | OD-013 | Source reference granularity — Revision-level associations and inline links — 06/07 |
-| OD-014 | Media pilot scope — Confirm photos/documents and voice requirements with owner — 12/18 |
+| OD-014 | MVP media confirmed, document types and limits open — 12/18 |
 | OD-015 | AI actor and approval semantics — Defer; preserve human authorship and source boundaries — 15 |
 | OD-016 | Personal vs shared bookmarks — Distinct semantics if both needed — 07 |
 | OD-017 | Cross-scope evidence and migration — Restrict until explicit disclosure policy exists — 11/13 |
@@ -474,7 +474,7 @@ The following inventory extracts the explicit decision rows from the existing ha
 | ADR-04-09 Workspace-wide access | Open, approval required — Confidentiality requirements |
 | ADR-04-10 PostgreSQL FTS simple config | Draft — Search quality tests |
 | ADR-04-11 No durable outbox initially | Draft — Reliable asynchronous delivery requirement |
-| ADR-04-12 External file bytes | Draft — Media pilot approval |
+| ADR-04-12 External file bytes | Draft — MVP storage review |
 | ADR-04-13 No pgvector in core | Deferred — Concrete AI retrieval use case |
 
 ### 05-messaging.md
