@@ -501,60 +501,9 @@ A different employee should then be able to discover that work item and understa
 
 - [ ] Back up and restore persistent application data.
 
-### 15\. Detailed handover document index
+## 15. Document index
 
-I recommend preparing the following documents individually. Each should include relevant requirements, architectural rationale, implementation details, edge cases, data structures, API contracts where applicable, and acceptance criteria.
-
-| ID  | Document                                   | Principal contents                                                                        |
-| --- | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| 00  | Master overview                            | This document                                                                             |
-| 01  | Product requirements and design principles | Business problems, objectives, user roles, workflows, scope and non-goals                 |
-| 02  | Information architecture and domain model  | Universal work items, hierarchy, tags, relationships and organizational semantics         |
-| 03  | Technical architecture and stack selection | Framework evaluation, modular boundaries, repository layout and technology decisions      |
-| 04  | Database architecture                      | PostgreSQL schema, constraints, identifiers, indexes, transactions and migrations         |
-| 05  | Messaging subsystem                        | Message lifecycle, ordering, storage, real-time delivery, replies, editing and pagination |
-| 06  | Article and revision subsystem             | Markdown, snapshots, source references, concurrency, comparison and restoration           |
-| 07  | Knowledge curation subsystem               | Message tagging, promotion, evidence linking and manual consolidation                     |
-| 08  | Frontend, UX and PWA                       | Desktop and mobile layouts, navigation, state management, rendering and installation      |
-| 09  | Search and knowledge discovery             | Full-text search, filtering, indexing, relationships and future semantic retrieval        |
-| 10  | Project execution tracking                 | Status, ownership, outstanding actions, blockers and progress visibility                  |
-| 11  | Authentication, authorization and audit    | User management, permission inheritance, security and auditability                        |
-| 12  | Attachments and multimedia                 | Storage abstraction, photos, videos, voice messages and future transcription              |
-| 13  | Discussion migration and reorganization    | Moving messages, splitting discussions, reference preservation and migration history      |
-| 14  | Notifications and synchronization          | Unread state, subscriptions, push notifications, reconnection and future rate limiting    |
-| 15  | AI and knowledge automation                | Retrieval, curation, provenance, approval workflows and expert identification             |
-| 16  | Deployment and operations                  | Self-hosting, configuration, backups, restoration, monitoring and upgrades                |
-| 17  | Testing and quality assurance              | Unit, integration, end-to-end, security, concurrency and performance testing              |
-| 18  | Implementation roadmap                     | MVP milestones, dependency ordering, vertical slices and post-MVP development             |
-| 19  | Architecture decision records              | Confirmed decisions, alternatives, rationale and unresolved architectural questions       |
-
-Suggested file organization:
-
-```text
-docs/
-├── 00-master-overview.md
-├── 01-product-requirements.md
-├── 02-information-architecture.md
-├── 03-technical-architecture.md
-├── 04-database-architecture.md
-├── 05-messaging.md
-├── 06-articles-and-revisions.md
-├── 07-knowledge-curation.md
-├── 08-frontend-ux-pwa.md
-├── 09-search-and-discovery.md
-├── 10-execution-tracking.md
-├── 11-authentication-and-security.md
-├── 12-attachments-and-multimedia.md
-├── 13-discussion-migration.md
-├── 14-notifications-and-sync.md
-├── 15-ai-integration.md
-├── 16-deployment-and-operations.md
-├── 17-testing.md
-├── 18-implementation-roadmap.md
-└── 19-architecture-decisions.md
-```
-
-Markdown is particularly suitable for this handover because the documentation can reside alongside the source code, be version-controlled through Git, and be consumed directly by coding agents.
+See the [repository index](README.md#document-index) for all numbered specifications.
 
 ### 16\. Outstanding architectural decisions
 
