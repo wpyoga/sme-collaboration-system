@@ -25,7 +25,7 @@ Do not mark a proposed decision accepted yourself. Obtain explicit approval or b
 
 ## Engineering rules
 
-The proposed stack is React/Vite/TypeScript, Node LTS/Fastify/Kysely, PostgreSQL, pnpm, Docker Compose and Caddy. Confirm before committing to it. Prefer a modular monolith and the repository layout in Documents 03 and 18. Pin compatible dependencies after checking support and licensing. Do not add Redis, microservices, vector databases or orchestration without demonstrated need and approval.
+Document 03 §3 is the stack proposal. Obtain approval before adopting it. Prefer a modular monolith and the repository layout in Documents 03 and 18. Pin compatible dependencies after checking support and licensing. Do not add Redis, microservices, vector databases or orchestration without demonstrated need and approval.
 
 Keep business rules in owning modules. Separate browser-safe transport contracts from database rows. Validate input server-side. Use parameterized SQL. Maintain one migration history; never edit applied production migrations. Add new migrations and test fresh install and upgrade paths. Document lock order and transaction boundaries; test concurrency with independent connections and deterministic barriers.
 

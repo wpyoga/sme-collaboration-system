@@ -218,7 +218,7 @@ AI is not a prerequisite for the system to be useful.
 ### 6\. Proposed technical architecture
 
 ### 6.1 Overall architecture
- 
+
 - Progressive Web App
 
 - Phone
@@ -261,6 +261,8 @@ AI is not a prerequisite for the system to be useful.
 
 ### 6.2 Technology decisions
 
+See [Document 03 §3](03-technical-architecture.md) for the proposed stack. Framework and tooling choices await approval.
+
 | Component                  | Proposed implementation                      | Status              |
 | -------------------------- | -------------------------------------------- | ------------------- |
 | Application architecture   | Modular monolith                             | Proposed            |
@@ -275,8 +277,6 @@ AI is not a prerequisite for the system to be useful.
 | PWA display mode           | Standalone                                   | Confirmed direction |
 | Semantic search            | pgvector                                     | Deferred            |
 | Graph database             | None initially                               | Deferred            |
-| Backend language/framework | Undecided                                    | Open                |
-| Frontend framework         | Undecided                                    | Open                |
 | Software license           | AGPL-3.0-or-later | Confirmed |
 | Native applications        | Possible future wrappers                     | Deferred            |
 
@@ -595,8 +595,6 @@ The following should not be treated as finalized requirements.
 | Decision                                           | Current position                 |
 | -------------------------------------------------- | -------------------------------- |
 | Project name                                       | Not established                  |
-| Backend language and framework                     | Undecided                        |
-| Frontend framework                                 | Undecided                        |
 | Markdown editor implementation                     | Undecided                        |
 | Single-parent versus multiple-parent hierarchy     | Single-parent proposed initially |
 | Hierarchical tags                                  | Under consideration              |

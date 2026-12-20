@@ -33,7 +33,9 @@ The product is the daily communication environment for industrial technicians an
 
 **TA-003:** Core features must work with outbound internet access disabled, apart from optional infrastructure or integrations explicitly configured by the operator. Build-time dependency retrieval is distinct from runtime dependence.
 
-## 3. Recommended baseline stack
+## 3. Proposed baseline stack
+
+The stack awaits owner approval. Tool names, examples and commands across the specifications illustrate this proposal. Record the decision in Document 19 before adoption.
 
 All choices below are draft unless explicitly confirmed. Versions should be selected from supported stable releases at implementation time, pinned in lockfiles and container manifests. This document does not claim to have checked current release numbers or security advisories.
 
