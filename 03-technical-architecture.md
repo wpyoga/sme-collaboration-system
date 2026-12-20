@@ -367,7 +367,7 @@ Use small vertical slices rather than generating every table and screen upfront.
 
 ## 18. Licensing and dependency governance
 
-The open-source/self-hosted direction is confirmed; exact project license is open. AGPL-3.0 is a candidate if the owner wants network users of modified deployments to receive corresponding source under its terms. GPL-3.0 has different network-use implications; Apache-2.0 or MIT are permissive alternatives. Select after reviewing distribution goals and legal obligations. This is not legal advice. Keep a dependency inventory, review transitive licenses and avoid mandatory proprietary services. Do not assume a package's license from its ecosystem or name. Verify actual versions and licenses before adoption. Include license notices and a documented build process. The project license should not automatically be applied to user-authored technical content; define content ownership separately.
+The project uses AGPL-3.0-or-later. Keep a dependency inventory, review transitive licenses and avoid mandatory proprietary services. Do not assume a package's license from its ecosystem or name. Verify actual versions and licenses before adoption. Include license notices and a documented build process. The project license should not automatically be applied to user-authored technical content; define content ownership separately.
 
 ## 19. Architecture decisions and deferred complexity
 
@@ -387,7 +387,7 @@ The open-source/self-hosted direction is confirmed; exact project license is ope
 | ADR-03-12 | AI and pgvector optional later | Deferred | Validated manual workflow |
 | ADR-03-13 | Discussion migration later; stable IDs now | Confirmed direction | Post-MVP prioritization |
 | ADR-03-14 | Full offline outbox | Open | Field connectivity tests |
-| ADR-03-15 | Exact project license | Open | Owner decision |
+| ADR-03-15 | Exact project license | Confirmed | AGPL-3.0-or-later |
 
 Avoid Kubernetes, distributed event sourcing, CRDT collaborative editing, separate search clusters, generic workflow engines and microservices for the initial implementation. These are not prohibited forever; they require evidence of a problem that simpler architecture cannot solve.
 

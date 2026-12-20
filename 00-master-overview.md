@@ -277,7 +277,7 @@ AI is not a prerequisite for the system to be useful.
 | Graph database             | None initially                               | Deferred            |
 | Backend language/framework | Undecided                                    | Open                |
 | Frontend framework         | Undecided                                    | Open                |
-| Software license           | Open-source license, exact license undecided | Open                |
+| Software license           | AGPL-3.0-or-later | Confirmed |
 | Native applications        | Possible future wrappers                     | Deferred            |
 
 The modular monolith should maintain clear internal module boundaries without introducing the operational complexity of distributed microservices.
@@ -595,7 +595,6 @@ The following should not be treated as finalized requirements.
 | Decision                                           | Current position                 |
 | -------------------------------------------------- | -------------------------------- |
 | Project name                                       | Not established                  |
-| Exact open-source license                          | Undecided                        |
 | Backend language and framework                     | Undecided                        |
 | Frontend framework                                 | Undecided                        |
 | Markdown editor implementation                     | Undecided                        |

@@ -53,7 +53,7 @@ The initial product is not an ERP, inventory system, CRM, comprehensive scheduli
 | PR-006 | Preserve historical context | Confirmed | Stable references and revision history survive ordinary reorganization. |
 | PR-007 | Low-friction field UX | Confirmed | Mobile discussion is a first-class workflow, not a reduced desktop issue tracker. |
 | PR-008 | Human accountability | Draft | Curated conclusions identify authors and evidence; AI is not an authority. |
-| PR-009 | Self-hosted and open-source direction | Confirmed | No mandatory proprietary hosted service for core operation; exact license open. |
+| PR-009 | Self-hosted and open-source direction | Confirmed | No mandatory proprietary hosted service for core operation; AGPL-3.0-or-later. |
 | PR-010 | Incremental complexity | Confirmed | Advanced automation and migration can follow a usable core. |
 
 ## 4. Users and responsibilities
@@ -352,7 +352,7 @@ A pilot should include a technician and supervisor using a real project across m
 
 ## 14. Open product decisions
 
-1. Product name and exact open-source license.
+1. Product name.
 2. Minimum pilot multimedia requirements: photographs, documents, video and voice notes.
 3. Whether one work item can have multiple articles or discussions, and whether ad-hoc discussions can exist independently.
 4. Message editing, deletion, redaction and retention policy.

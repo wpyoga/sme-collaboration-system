@@ -2,6 +2,8 @@
 
 This package contains the complete numbered specification series, plus agent instructions. It contains no application implementation. Document 00 consolidates the overview and handover summary. All unapproved technical decisions remain proposals.
 
+Licensed under [AGPL-3.0-or-later](LICENSE).
+
 ## Start here
 
 1. Read [00 — Master Overview](00-master-overview.md) for the product context.
@@ -82,7 +84,7 @@ Execution tracking, migration, notifications, AI and scaling
 
 ### Status, limitations and outstanding decisions
 
-The proposed stack, MVP/pilot boundaries, confidentiality policy, license and operational targets require owner review.
+The proposed stack, MVP/pilot boundaries, confidentiality policy and operational targets require owner review.
 
 The documents can subsequently be moved into a `docs/` directory, with corresponding reference updates.
 

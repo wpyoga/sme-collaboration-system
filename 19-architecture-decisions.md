@@ -37,7 +37,7 @@ Maintain one canonical register in the repository. Local ADR identifiers remain 
 
 | ID | Direction | Consequence |
 |---|---|---|
-| DIR-01 | Self-hosted, open-source application | No mandatory proprietary hosted runtime; exact license remains open |
+| DIR-01 | Self-hosted, open-source application | No mandatory proprietary hosted runtime; AGPL-3.0-or-later |
 | DIR-02 | Replace fragmented WhatsApp-based daily reporting | A single primary workspace, not a second mandatory reporting channel |
 | DIR-03 | Technicians communicate informally | No mandatory status, tags, assignee or editorial work for ordinary messages |
 | DIR-04 | Living article plus discussion | Curated knowledge and original evidence remain distinguishable |
@@ -66,9 +66,9 @@ The following records are proposed unless explicitly described otherwise. They g
 
 ### ADR-C02 — License and dependencies
 
-**Status:** Open. **Sources:** Documents 01,03,16.
+**Status:** Owner selected AGPL-3.0-or-later on 2026-12-20, consistent with commit 2df6c16. Dependency review remains open.
 
-**Decision:** Choose an OSI-approved project license and review dependency and model licenses separately.
+**Decision:** Use AGPL-3.0-or-later and review dependency and model licenses separately.
 
 **Alternatives and consequences:** AGPL, GPL and permissive licenses have different distribution and network-use implications. Do not infer a license from another project.
 
@@ -330,7 +330,7 @@ These are proposed resolutions, not silently applied amendments. A contract refi
 
 | ID | Documents | Tension or refinement | Proposed resolution | Gate |
 |---|---|---|---|---|
-| REC-01 | 01, 03, 18 | Open-source requirement vs unspecified exact license | Record license separately from dependency selection | M0 |
+| REC-01 | 01, 03, 18 | Open-source requirement vs unspecified exact license | Resolved by ADR-C02 | M0 |
 | REC-02 | 02, 04, 06 | Eager/lazy creation and article cardinality | Eager one primary article and conversation; atomic creation | M2 |
 | REC-03 | 04, 11 | Workspace-wide access draft vs conditional scoped ACL | Owner selects before customer data; no implicit fallback | M1 |
 | REC-04 | 04, 11, 13 | Structural locking and later authorization guards | Document one lock order and test every mutation path | M1/M2 |
@@ -357,7 +357,7 @@ Ask only decisions needed for the next milestone. Do not force the owner to revi
 
 | Gate | Required decision | Recommended default / question | Consequence if unresolved |
 |---|---|---|---|
-| M0 | License, name, stack, release scope | Approve prototype stack and text-only core; select license | No public release; reversible prototype only if authorized |
+| M0 | Name, stack, release scope | Approve prototype stack and text-only core | No public release; reversible prototype only if authorized |
 | M1 | Customer confidentiality | Can every employee read every customer project? | No real customer data |
 | M1 | Account recovery, administrator, retention | Named operator, individual accounts, exceptional redaction procedure | No production accounts |
 | M2 | Hierarchy and archive | Single parent, one primary article/discussion, no silent subtree archive | No irreversible schema choice |
@@ -457,7 +457,7 @@ The following inventory extracts the explicit decision rows from the existing ha
 | ADR-03-12 | AI and pgvector optional later — Deferred — Validated manual workflow |
 | ADR-03-13 | Discussion migration later; stable IDs now — Confirmed direction — Post-MVP prioritization |
 | ADR-03-14 | Full offline outbox — Open — Field connectivity tests |
-| ADR-03-15 | Exact project license — Open — Owner decision |
+| ADR-03-15 | Exact project license — AGPL-3.0-or-later — ADR-C02 |
 
 ### 04-database-architecture.md
 

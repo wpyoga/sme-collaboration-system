@@ -226,7 +226,7 @@ AI remains entirely optional. Do not introduce provider dependencies into core r
 
 **Accessibility and localization:** keyboard navigation, readable focus, meaningful labels, mobile touch targets, Indonesian/English text and UTC storage with local display. Do not use color alone to distinguish pending/failed messages. Test long technical identifiers and mixed-language content.
 
-**Licensing:** verify application license choice with owner, inventory dependency licenses and container base images, preserve notices, produce SBOM where practical. Self-hosted open-source requirement applies to mandatory components; optional external services must not be required for core operation.
+**Licensing:** verify AGPL-3.0-or-later notices, inventory dependency licenses and container base images, preserve notices, produce SBOM where practical. Self-hosted open-source requirement applies to mandatory components; optional external services must not be required for core operation.
 
 ## 16. QA traceability and release gates
 
@@ -297,7 +297,7 @@ Prioritize by operational impact and risk: security/integrity defects first, the
 | AI produces unsupported findings | Proposal-only, evidence and review | E4 |
 | Specs diverge | Decision register, contract reconciliation | M0/19 |
 
-Owner approvals needed: access model; license; pilot scope and devices; retention and recovery targets; hosting and remote access; structured execution scope; unread and push policy; migration disclosure rules; AI provider/data transfer and publication policy; release authority. Record the actual decision, date and rationale. Do not treat a recommendation in this roadmap as approval.
+Owner approvals needed: access model; pilot scope and devices; retention and recovery targets; hosting and remote access; structured execution scope; unread and push policy; migration disclosure rules; AI provider/data transfer and publication policy; release authority. Record the actual decision, date and rationale. Do not treat a recommendation in this roadmap as approval.
 
 ## 20. Definition of done and release handover
 

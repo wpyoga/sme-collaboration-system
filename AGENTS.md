@@ -19,7 +19,7 @@ Do not mark a proposed decision accepted yourself. Obtain explicit approval or b
 
 1. Inspect repository state, existing instructions, migrations, tests and accepted decisions. Do not assume the repository is empty.
 2. Identify the current milestone, relevant requirements, local ADRs, reconciliation items and acceptance tests.
-3. Check owner gates. In particular, resolve customer confidentiality before real customer data or production access. Resolve license, stack and release scope at M0.
+3. Check owner gates. In particular, resolve customer confidentiality before real customer data or production access. Verify license compatibility and resolve stack and release scope at M0.
 4. State a bounded implementation plan and assumptions. Ask focused questions only where needed; use reversible experiments only within authorized scope.
 5. Implement the smallest coherent vertical slice. Include schema, service, authorization, transport, UI and tests where applicable.
 
