@@ -475,7 +475,7 @@ A different employee should then be able to discover that work item and understa
 
 ## 15. Document index
 
-See the [repository index](README.md#document-index) for all numbered specifications.
+See the [repository index](../README.md#document-index) for all numbered specifications.
 
 ## 16. Outstanding decisions
 

@@ -59,7 +59,7 @@ Deployment and testing are continuous tracks beginning at M0, not work deferred 
 
 ## 4. Repository and agent operating contract (M0)
 
-Review the proposed repository layout and stack in [Document 03](03-technical-architecture.md) before adoption. Pin compatible versions after verifying support and licensing. Follow the root [agent instructions](AGENTS.md) for implementation and verification.
+Review the proposed repository layout and stack in [Document 03](03-technical-architecture.md) before adoption. Pin compatible versions after verifying support and licensing. Follow the root [agent instructions](../AGENTS.md) for implementation and verification.
 
 Suggested scripts (names are contracts to implement, not commands already available):
 

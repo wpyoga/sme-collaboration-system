@@ -2,7 +2,7 @@
 
 ## Scope and authority
 
-This repository is intended for a self-hosted open-source industrial collaboration and knowledge system. The handover specifications are engineering drafts, not blanket authorization to implement or deploy. Follow explicit owner instructions, applicable security obligations and accepted ADRs. Read `19-architecture-decisions.md` (especially sections 2, 5 and 6) and `18-implementation-roadmap.md` before beginning a milestone. If specifications are moved into `docs/`, update references accordingly.
+This repository is intended for a self-hosted open-source industrial collaboration and knowledge system. The handover specifications are engineering drafts, not blanket authorization to implement or deploy. Follow explicit owner instructions, applicable security obligations and accepted ADRs. Read `docs/19-architecture-decisions.md` (especially sections 2, 5 and 6) and `docs/18-implementation-roadmap.md` before beginning a milestone. Numbered specifications live in `docs/`.
 
 Do not mark a proposed decision accepted yourself. Obtain explicit approval or bounded delegation for material decisions. A higher document number does not automatically supersede an earlier contract. Record conflicts with exact references, affected requirements, alternatives, migration implications and tests; block dependent work only. Preserve prior ADRs and stable requirement/test identifiers.
 
