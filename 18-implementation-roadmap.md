@@ -55,23 +55,11 @@ M0 decisions + repository + CI + real PostgreSQL
             -> E4 AI on-demand -> E5 proactive AI
 ```
 
-Deployment and testing are continuous tracks beginning at M0, not work deferred until M7. M3 and M4 can be developed in parallel only after agreeing transaction boundaries and transport contracts. A small team or one coding agent should generally serialize changes to shared migrations. M8 media may begin before M7 if the core invariants are already stable; its feature flag must not compromise core acceptance.
+Deployment and testing are continuous tracks beginning at M0, not work deferred until M7. M3 and M4 can be developed in parallel only after agreeing transaction boundaries and transport contracts. A small team or one coding agent should generally serialize changes to shared migrations. Integrate media before the M7 release gate.
 
 ## 4. Repository and agent operating contract (M0)
 
-Use the Document 03 repository structure: `apps/web`, `apps/server`, `packages/contracts`, `packages/test-support`, `db/migrations`, `deploy`, `tests/e2e`, `docs`. Proposed stack: React/Vite/TypeScript, Node LTS/Fastify/Kysely, PostgreSQL, pnpm, Docker Compose, Caddy. Pin compatible versions after checking upstream support and licensing; no specific current versions are asserted here.
-
-Create an `AGENTS.md` in the repository with the following rules:
-
-- Read the relevant handover sections and current code before changing behavior. Treat draft recommendations as proposals, not permission to invent product policy.
-- Keep a single authoritative migration history; never edit an applied production migration. Generate a new migration for changes.
-- Business rules live in the owning module; transport contracts are browser-safe and separate from database rows.
-- Authorize every read, write, direct link and event subscription on the server. No frontend-only access control.
-- Preserve stable IDs, immutable evidence, historical authorship and revision history. Do not silently overwrite a conflicting draft.
-- Use HTTP for durable commands; WebSocket events are hints. Retry commands with their original idempotency keys where required.
-- Run targeted tests and the required regression gates. Report actual results, not intended commands or fabricated coverage.
-- Never use production customer data, credentials or real attachments as test fixtures. Do not deploy or perform destructive actions without explicit authorization.
-- Keep changes small enough for review. Record schema/API compatibility, unresolved decisions and operational effects.
+Review the proposed repository layout and stack in [Document 03](03-technical-architecture.md) before adoption. Pin compatible versions after verifying support and licensing. Follow the root [agent instructions](AGENTS.md) for implementation and verification.
 
 Suggested scripts (names are contracts to implement, not commands already available):
 

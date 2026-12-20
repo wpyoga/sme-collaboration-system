@@ -37,17 +37,7 @@ Use HTTP for durable commands and WebSocket hints for responsiveness. Reconcile 
 
 Use real PostgreSQL for integration tests. Add positive, negative, authorization, retry and failure-path tests. Test browser workflows and physical mobile devices where applicable. Do not claim benchmarks, coverage or passing tests unless measured. A passing empty suite is not a release gate.
 
-Suggested commands from Document 18 (implement or adapt at M0; do not assume they already exist):
-
-```sh
-pnpm install --frozen-lockfile
-pnpm lint
-pnpm typecheck
-pnpm test:unit
-pnpm test:integration
-pnpm test:e2e
-pnpm build
-```
+See Document 18 §4 for proposed verification scripts. Check which commands exist before running them.
 
 Run targeted tests and required regression gates. Record actual commands, results, failures and skipped checks. Verify isolated backup restoration before production readiness. No production deployment, destructive operations, real customer fixtures or external AI data transfers without explicit authorization.
 
@@ -55,6 +45,6 @@ Run targeted tests and required regression gates. Record actual commands, result
 
 Report milestone/work package, requirements and ADRs addressed, files changed, migrations and API compatibility, tests actually run and results, known defects, security/operational impact, unresolved decisions and next bounded task. Update traceability and decision records without rewriting historical specifications. Do not claim a milestone complete until its acceptance criteria pass and required approval is recorded.
 
-## Initial task
+## Foundation work
 
-Begin with M0 in Document 18. Inspect existing code first. Present the necessary M0 decisions from Document 19, propose a minimal repository/CI/test foundation, and obtain approval or bounded delegation before irreversible choices. Do not generate the entire application in one pass.
+For M0, present the outstanding owner decisions and a minimal repository, CI and test plan. Obtain approval or bounded delegation before implementation.

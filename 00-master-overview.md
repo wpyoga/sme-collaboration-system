@@ -2,7 +2,7 @@
 
 Draft for a self-hosted, open-source progressive web app. See [Document 19](19-architecture-decisions.md) for decision status.
 
-Throughout the handover, we should distinguish between:
+Decision labels used in the specifications
 
 * Confirmed: Requirements and decisions already established.
 
@@ -12,7 +12,7 @@ Throughout the handover, we should distinguish between:
 
 * Open: Decisions that still require discussion.
 
-### 1\. Project background
+## 1. Project background
 
 ### 1.1 Existing problems
 
@@ -129,7 +129,7 @@ The system should support this progression without requiring the user to recreat
 
 Information should primarily belong to the relevant project, machine, problem or work item rather than to the employee who originally contributed it.
 
-### 3\. Conceptual information architecture
+## 3. Conceptual information architecture
 
 ### 3.1 Universal work items
 
@@ -157,7 +157,7 @@ The system should eventually support relationships between work items, machines,
 
 Initially, ordinary relational database tables and lightweight cross-links should be sufficient. A dedicated graph database is not justified for the MVP.
 
-### 4\. User roles and interaction models
+## 4. User roles and interaction models
 
 | Role              | Primary responsibilities                                                                       |
 | ----------------- | ---------------------------------------------------------------------------------------------- |
@@ -171,7 +171,7 @@ These are conceptual roles, not necessarily fixed permission groups.
 
 A technician should be allowed to curate information where appropriate, but should not be required to do so.
 
-### 5\. Core functional modules
+## 5. Core functional modules
 
 ### 5.1 Work-item management
 
@@ -215,7 +215,7 @@ Future functionality responsible for knowledge extraction, article maintenance a
 
 AI is not a prerequisite for the system to be useful.
 
-### 6\. Proposed technical architecture
+## 6. Proposed technical architecture
 
 ### 6.1 Overall architecture
 
@@ -282,7 +282,7 @@ See [Document 03 §3](03-technical-architecture.md) for the proposed stack. Fram
 
 The modular monolith should maintain clear internal module boundaries without introducing the operational complexity of distributed microservices.
 
-### 7\. Preliminary database design
+## 7. Preliminary database design
 
 The following is a conceptual schema, not a finalized SQL specification.
 
@@ -327,7 +327,7 @@ These principles should be established before implementation:
 
 Security is cross-cutting. Every read, write, direct link, search result, event subscription and attachment delivery requires server authorization. Customer confidentiality policy must be decided before real customer data is introduced. Evidence transfer across audiences requires separate disclosure checks. Backup and restoration must preserve coherent database and attachment state.
 
-### 8\. Article revision implementation
+## 8. Article revision implementation
 
 The current draft uses full-content snapshots.
 
@@ -341,7 +341,7 @@ Differences between revisions can be calculated dynamically. Restoring an old re
 
 Advanced automatic merging and AI approval workflows can be introduced later.
 
-### 9\. Discussion storage implementation
+## 9. Discussion storage implementation
 
 Discussions should be stored as individual message records rather than serialized conversation documents.
 
@@ -369,7 +369,7 @@ The initial implementation should use linear conversations with optional message
 
 Message editing is post-MVP. Deletion and redaction require a separate retention policy.
 
-### 10\. Discussion migration — post-MVP
+## 10. Discussion migration — post-MVP
 
 Discussion migration is a distinct organizational operation, not ordinary message editing.
 
@@ -407,7 +407,7 @@ The future implementation should address selection of messages, migration betwee
 
 The MVP must not make assumptions that prevent this functionality from being introduced later.
 
-### 11\. User interface direction
+## 11. User interface direction
 
 ### 11.1 Desktop
 
@@ -433,39 +433,11 @@ The MVP requires text, photos, video, voice notes including general audio, and e
 
 Message and media editing, transcription of video and audio, photo analysis, discussion migration and AI assistance are post-MVP. See [Document 01](01-product-requirements.md) for requirements and [Document 18](18-implementation-roadmap.md) for gates.
 
-### 13\. Proposed implementation sequence
+## 13. Implementation sequence
 
-1. Foundation
+See the [roadmap](18-implementation-roadmap.md) for proposed milestones and release gates.
 
-Repository structure, database migrations, authentication, application shell and self-hosted development environment.
-
-2. Work-item management
-
-Universal work items, hierarchy, navigation, stable URLs and basic permissions.
-
-3. Messaging
-
-Text messages, chronological retrieval, real-time delivery, replies and stable message references.
-
-4. Articles and curation
-
-Markdown editing, revision history, source references and message promotion.
-
-5. Discovery and coordination
-
-Search, tags, cross-links, outstanding work and basic notifications.
-
-6. MVP validation
-
-PWA installation, mobile usability, backup and restoration testing, and real-world workflow trials.
-
-7. Subsequent development
-
-Media editing, discussion migration, richer organization and eventual AI integration.
-
-This is a proposed dependency-oriented implementation sequence, not a committed development schedule.
-
-### 14\. MVP acceptance criteria
+## 14. MVP acceptance criteria
 
 The initial vertical slice should demonstrate that a user can create a work item, participate in its discussion, identify important information, incorporate that information into the article, trace it back to the original discussion, revise the article and retrieve previous revisions.
 
@@ -505,29 +477,9 @@ A different employee should then be able to discover that work item and understa
 
 See the [repository index](README.md#document-index) for all numbered specifications.
 
-### 16\. Outstanding architectural decisions
+## 16. Outstanding decisions
 
-The following should not be treated as finalized requirements.
-
-| Decision                                           | Current position                 |
-| -------------------------------------------------- | -------------------------------- |
-| Project name                                       | Not established                  |
-| Markdown editor implementation                     | Undecided                        |
-| Single-parent versus multiple-parent hierarchy     | Single-parent proposed initially |
-| Hierarchical tags                                  | Under consideration              |
-| One versus multiple discussions per work item      | Undecided                        |
-| One versus multiple articles per work item         | Undecided                        |
-| Message editing and deletion policy                | Undecided                        |
-| Permission inheritance                             | Undecided                        |
-| Article autosave versus explicit revision creation | Undecided                        |
-| Offline messaging                                  | Undecided                        |
-| File storage backend                               | Undecided                        |
-| Notification delivery mechanisms                   | Undecided                        |
-| AI article approval requirements                   | Deferred                         |
-| Detailed migration semantics                       | Deferred                         |
-| Final build-versus-buy decision                    | Not formally closed              |
-
-These decisions should be resolved within the relevant sub-documents rather than allowing a coding agent to silently choose defaults.
+Consult the [decision register](19-architecture-decisions.md) before relying on a proposed design. Open questions include access policy, storage, retention and offline behavior.
 
 ## Success criteria
 

@@ -1,16 +1,14 @@
-# Industrial collaboration and knowledge system — coding agent handover
+# Industrial collaboration and knowledge system
 
-This package contains the complete numbered specification series, plus agent instructions. It contains no application implementation. Document 00 consolidates the overview and handover summary. All unapproved technical decisions remain proposals.
+A self-hosted workspace for industrial service teams. Technicians report observations in a discussion for each machine or project. A living article above the discussion summarizes findings, links to the original evidence and helps the next shift pick up unfinished work.
 
-Licensed under [AGPL-3.0-or-later](LICENSE).
+## Project status
 
-## Start here
+The repository contains specifications and design proposals. There is no runnable application yet. The [MVP scope](00-master-overview.md#12-release-scope) includes text, photos, video, audio notes and article editing with revision history.
 
-1. Read [00 — Master Overview](00-master-overview.md) for the product context.
-2. Read [AGENTS.md](AGENTS.md) for persistent implementation rules.
-3. Read [19 — Architecture Decision Records](19-architecture-decisions.md), especially the reconciliation queue and owner gates.
-4. Read [18 — Implementation Roadmap](18-implementation-roadmap.md) and start at M0.
-5. Read the relevant subsystem specifications before each vertical slice.
+## Getting started
+
+Start with the [master overview](00-master-overview.md) and [product requirements](01-product-requirements.md). For implementation planning, check the [decision register](19-architecture-decisions.md) and [roadmap](18-implementation-roadmap.md). The [technology stack](03-technical-architecture.md#3-proposed-baseline-stack) awaits approval. Coding agents should follow [AGENTS.md](AGENTS.md).
 
 ## Document index
 
@@ -37,58 +35,6 @@ Licensed under [AGPL-3.0-or-later](LICENSE).
 | 18 — Implementation Roadmap | [18-implementation-roadmap.md](18-implementation-roadmap.md) |
 | 19 — Architecture Decision Records | [19-architecture-decisions.md](19-architecture-decisions.md) |
 
-## First agent session
+## License
 
-Extract the archive into a new repository or a reviewed existing working tree. Keep AGENTS.md at the repository root. Do not overwrite existing instructions or source files without review. The numbered specifications are initially at the root for simple relative links; if moved to docs/, update links and agent instructions.
-
-### Recommended initial prompt
-
-Read AGENTS.md, README.md, the master overview, Document 19 and Document 18. Inspect the repository and familiarize yourself with the product requirements and architectural specifications. Begin with milestone M0.
-
-Identify:
-
-1. The M0 owner decisions required before implementation.
-2. Unresolved architectural conflicts affecting M0.
-3. The proposed repository structure and technology stack.
-4. The initial development and testing infrastructure.
-5. A dependency-ordered implementation plan for M0.
-6. The acceptance criteria for completing M0.
-
-Distinguish established requirements from proposed architectural decisions. Do not assume that generating the specifications constitutes approval of every proposal.
-
-Propose a bounded implementation plan; do not implement deferred features or assume approval.
-
-Do not begin implementing the entire application. Present the M0 plan and necessary decisions for review first.
-
-### Recommended development sequence
-
-1. Foundation M0–M2
-
-Repository, identity, security and project hierarchy
-
-2. Core functionality M3–M6
-
-Messaging, articles, curation and search
-
-3. MVP-core release M7
-
-PWA, deployment, security and recovery validation
-
-4. Operational pilot M8–M9
-
-Multimedia, field testing and stabilization
-
-5. Extensions E1–E7
-
-Execution tracking, migration, notifications, AI and scaling
-
-### Status, limitations and outstanding decisions
-
-The proposed stack, MVP/pilot boundaries, confidentiality policy and operational targets require owner review.
-
-The documents can subsequently be moved into a `docs/` directory, with corresponding reference updates.
-
-Package integrity has been verified, but this does not constitute an exhaustive architectural consistency audit. No application code, SQL migrations, automated tests or deployment configurations have been executed.
-
-The remaining architectural decisions are documented in Document 19 and should be resolved progressively during implementation.
-
+[GNU Affero General Public License v3.0 or later](LICENSE) (`AGPL-3.0-or-later`).
