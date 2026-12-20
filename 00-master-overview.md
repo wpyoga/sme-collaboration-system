@@ -1,18 +1,6 @@
-### Knowledge Management & Project Collaboration System
+# 00 — Master overview
 
-### Implementation handover — Part 0: Master overview
-
-Document status: Draft architecture and requirements
-
-Purpose: Implementation handover for a software development team or coding agent
-
-Deployment model: Self-hosted
-
-Application type: Progressive Web App (PWA)
-
-Scope: MVP architecture, functional requirements and post-MVP roadmap
-
-This master overview will serve as the entry point and index for the subsequent detailed implementation documents. Each sub-document should be independently usable while remaining consistent with the overall architecture.
+Draft for a self-hosted, open-source progressive web app. See [Document 19](19-architecture-decisions.md) for decision status.
 
 Throughout the handover, we should distinguish between:
 
@@ -65,7 +53,13 @@ The system should become the primary environment where employees conduct their d
 
 The central objective is to capture knowledge as a by-product of normal work, rather than requiring knowledge capture to become additional work.
 
-### 2\. Fundamental design principles
+## Illustrative workflow
+
+A technician opens the relevant machine project and reports a fault with a photograph and measurements. Another technician adds a later observation. A supervisor identifies important evidence and updates the living article with the current diagnosis, unresolved questions and next steps. A replacement part is delayed. Weeks later, another technician opens the same subject, reads the article, identifies the blocker and follows source links to inspect the measurements. When the part arrives, the discussion continues and the article is revised. Historical conclusions remain available. If a discussion was originally misplaced, a future migration feature allows authorized staff to reorganize it without rewriting evidence.
+
+This workflow is illustrative, not a requirement for automatic task creation, mandatory templates or AI inference.
+
+## 2. Fundamental design principles
 
 ### 2.1 Capture first, organize later
 
@@ -330,6 +324,8 @@ These principles should be established before implementation:
 * References must survive article edits, work-item relocation and future discussion migration.
 
 * Access permissions must be enforced by the backend, not merely hidden in the frontend.
+
+Security is cross-cutting. Every read, write, direct link, search result, event subscription and attachment delivery requires server authorization. Customer confidentiality policy must be decided before real customer data is introduced. Evidence transfer across audiences requires separate disclosure checks. Backup and restoration must preserve coherent database and attachment state.
 
 ### 8\. Article revision implementation
 
@@ -619,10 +615,6 @@ The following should not be treated as finalized requirements.
 
 These decisions should be resolved within the relevant sub-documents rather than allowing a coding agent to silently choose defaults.
 
-### 17\. Handover preparation strategy
+## Success criteria
 
-The master overview should remain relatively stable, while individual subsystem documents evolve as implementation details are established.
-
-For each subsequent document, I will distinguish established requirements from proposed implementation details and unresolved decisions. This is particularly important when handing the project to a coding agent, which might otherwise interpret a tentative architectural suggestion as a mandatory specification.
-
-No implementation code has been produced or tested as part of this overview. The database schema, interface illustrations, development sequence and document organization are preliminary proposals.
+Technicians can report observations with chat-like friction. Supervisors can maintain a useful current article with evidence links. A returning colleague can identify current understanding and unfinished work without reconstructing the entire history. Unauthorized users cannot retrieve protected content indirectly. Concurrent changes and connection failures do not silently lose committed evidence. Backup restoration is demonstrated. Field adoption, not feature count, determines operational success.

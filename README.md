@@ -1,6 +1,6 @@
 # Industrial collaboration and knowledge system — coding agent handover
 
-This package contains the complete numbered specification series, plus agent instructions. It contains no application implementation. Document 00 is a reconstructed overview; Documents 01–19 are preserved originals. All unapproved technical decisions remain proposals.
+This package contains the complete numbered specification series, plus agent instructions. It contains no application implementation. Document 00 consolidates the overview and handover summary. All unapproved technical decisions remain proposals.
 
 ## Start here
 
@@ -83,8 +83,6 @@ Execution tracking, migration, notifications, AI and scaling
 ### Status, limitations and outstanding decisions
 
 The proposed stack, MVP/pilot boundaries, confidentiality policy, license and operational targets require owner review.
-
-The package is complete, with one qualification: Document 00 is a reconstructed overview, not a verbatim export of the original conversation. All other numbered documents retain their original contents.
 
 The documents can subsequently be moved into a `docs/` directory, with corresponding reference updates.
 
